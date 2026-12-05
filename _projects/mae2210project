@@ -1,252 +1,195 @@
-"""
-Thermo Portfolio Project: R-1234yf Refrigeration Cycle
-12/4/26 - 12/5/26
+---
+layout: project
+title: Thermo Portfolio Project
+---
 
-Ideal-pressure vapor-compression cycle using R-1234yf, compared with R-134a
-at the same operating conditions and cooling load.
+12/4/26
 
-Given:
-    T_e = 5 °C         evaporator temperature
-    T_c = 50 °C        condenser temperature
-    Qdot_e = 6.50 kW   cooling load
-    eta_c = 0.75       compressor isentropic efficiency
+## A.
 
-State points:
-    1 = evaporator exit (saturated vapor)
-    2 = compressor exit, 2s = compressor exit if isentropic
-    3 = condenser exit (saturated liquid)
-    4 = expansion valve exit
+**1.**
 
-Run with:  python thermo_portfolio_project.py
-(standard Python only, no extra packages)
-"""
+$$T_e = 5\,^\circ\text{C}$$
 
-# ======================================================================
-# Given and property data
-# ======================================================================
-T_e = 5.0        # evaporator temperature, °C
-T_c = 50.0       # condenser temperature, °C
-Qdot_e = 6.50    # cooling load, kW
-eta_c = 0.75     # compressor isentropic efficiency
+$$P_{sat} = 3.73075\ \text{bar} = P_1 = P_4$$
 
-# R-1234yf saturation properties from the property tables
-P_sat_5C = 3.73075                 # bar, at 5 °C
-P_sat_50C = 13.023                 # bar, at 50 °C
+**2.**
 
-hf_5, hg_5 = 206.51, 366.52        # kJ/kg, at 5 °C
-sg_5 = 1.5987                      # kJ/(kg·K), at 5 °C
-vg_5 = 0.048235                    # m³/kg, at 5 °C
+$$T_c = 50\,^\circ\text{C}$$
 
-hf_50, hfg_50 = 269.85, 122.13     # kJ/kg, at 50 °C
-sf_50, sg_50 = 1.2312, 1.6092      # kJ/(kg·K), at 50 °C
-vf_50 = 0.00100969                 # m³/kg, at 50 °C
+$$P_{sat} = 13.023\ \text{bar} = P_2 = P_3$$
 
-# R-134a baseline (same T_e, T_c, and Qdot_e)
-R134a = {
-    "P_evap": 3.626,    # bar
-    "P_cond": 13.189,   # bar
-    "r_p": 3.64,
-    "q_e": 129.20,      # kJ/kg
-    "m_dot": 0.05031,   # kg/s
-    "W_c": 1.79,        # kW
-    "COP": 3.63,
-    "Q_c": 8.29,        # kW
-    "V_dot": 10.19,     # m³/h
-}
+**3.**
 
+$$r_p = \frac{P_2}{P_1} = \frac{13.023}{3.73075} = \boxed{3.491}$$
 
-def pct_change(new, base):
-    """Percent change relative to the R-134a value."""
-    return (new - base) / base * 100
+$$\text{R134a } p_r = 3.64$$
 
+$$\frac{\lvert 3.491 - 3.64 \rvert}{3.64} = \boxed{0.041} \qquad \text{4.10\% lower}$$
 
-# ======================================================================
-# A. Cycle pressures
-# ======================================================================
-print("A. CYCLE PRESSURES")
+## B.
 
-# A.1  Evaporator (T_e = 5 °C)
-#   P_{sat} = 3.73075\ \text{bar} = P_1 = P_4
-P1 = P4 = P_sat_5C
+**1.** Saturated vapor
 
-# A.2  Condenser (T_c = 50 °C)
-#   P_{sat} = 13.023\ \text{bar} = P_2 = P_3
-P2 = P3 = P_sat_50C
+$$h_1 = h_g = 366.52\ \text{kJ/kg}$$
 
-# A.3  Pressure ratio
-#   r_p = \frac{P_2}{P_1} = \frac{13.023}{3.73075} = 3.491
-#   \frac{|r_p - r_{p,134a}|}{r_{p,134a}} = \frac{|3.491 - 3.64|}{3.64} = 0.041 \rightarrow 4.10\%\ \text{lower}
-r_p = P2 / P1
-rp_diff = abs(r_p - R134a["r_p"]) / R134a["r_p"]
+$$s_1 = s_g = 1.5987\ \text{kJ/(kg} \cdot \text{K)}$$
 
-print(f"P1 = P4 = {P1} bar")
-print(f"P2 = P3 = {P2} bar")
-print(f"r_p (R-1234yf) = {r_p:.3f}")
-print(f"r_p (R-134a)   = {R134a['r_p']}")
-print(f"relative difference = {rp_diff:.3f}  ->  {rp_diff * 100:.2f}% lower")
+$$v_1 = v_g = 0.048235\ \text{m}^3/\text{kg}$$
 
-# ======================================================================
-# B. State properties
-# ======================================================================
-print("\nB. STATE PROPERTIES")
+**2.** Saturated liquid
 
-# B.1  State 1: saturated vapor at T_e
-#   h_1 = h_g = 366.52\ \text{kJ/kg}
-#   s_1 = s_g = 1.5987\ \text{kJ/(kg·K)}
-#   v_1 = v_g = 0.048235\ \text{m}^3/\text{kg}
-h1, s1, v1 = hg_5, sg_5, vg_5
+$$\boxed{h_3 = h_f = 269.85\ \text{kJ/kg}}$$
 
-# B.2  State 3: saturated liquid at T_c
-#   h_3 = h_f = 269.85\ \text{kJ/kg}
-#   s_3 = s_f = 1.2312\ \text{kJ/(kg·K)}
-#   v_3 = v_f = 0.00100969\ \text{m}^3/\text{kg}
-h3, s3, v3 = hf_50, sf_50, vf_50
+$$s_3 = s_f = 1.2312\ \text{kJ/(kg} \cdot \text{K)}$$
 
-# B.3  State 4: isenthalpic expansion, h_4 = h_3
-#   h_4 = h_3 = 269.85\ \text{kJ/kg}
-#   x_4 = \frac{h_4 - h_f}{h_g - h_f} = \frac{269.85 - 206.51}{160.01} = 0.3959
-#   (h_f and h_g at 5 °C)
-h4 = h3
-hfg_5 = hg_5 - hf_5
-x4 = (h4 - hf_5) / hfg_5
+$$v_3 = v_f = 0.00100969\ \text{m}^3/\text{kg}$$
 
-# B.4  State 2s: isentropic compression to P_2
-#   s_{2s} = s_1 = 1.5987\ \text{kJ/(kg·K)}, \quad P_{2s} = 13.023\ \text{bar}
-#   s_{2s} < s_g at 50 °C (1.6092), so 2s is a two-phase mixture, not superheated
-#   x_{2s} = \frac{s_{2s} - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092 - 1.2312} = 0.9722
-#   h_{2s} = h_f + x_{2s} h_{fg} = 269.85 + 0.9722(122.13) = 388.59\ \text{kJ/kg}
-s2s = s1
-assert s2s < sg_50
-x2s = (s2s - sf_50) / (sg_50 - sf_50)
-h2s = hf_50 + x2s * hfg_50
+**3.**
 
-# B.5  State 2: actual compression
-#   \eta_c = \frac{h_{2s} - h_1}{h_2 - h_1} = 0.75
-#   h_2 = h_1 + \frac{h_{2s} - h_1}{0.75} = 366.52 + \frac{388.5875 - 366.52}{0.75} = 395.94\ \text{kJ/kg}
-h2 = h1 + (h2s - h1) / eta_c
+$$h_4 = h_3 = 269.85\ \text{kJ/kg}$$
 
-print(f"h1 = {h1} kJ/kg    s1 = {s1} kJ/(kg*K)    v1 = {v1} m^3/kg")
-print(f"h3 = {h3} kJ/kg    s3 = {s3} kJ/(kg*K)    v3 = {v3} m^3/kg")
-print(f"h4 = {h4} kJ/kg    x4 = {x4:.4f}")
-print(f"s2s = {s2s} kJ/(kg*K)    x2s = {x2s:.4f}    h2s = {h2s:.2f} kJ/kg")
-print(f"h2 = {h2:.2f} kJ/kg")
+$$x_4 = \frac{h_4 - h_f}{h_f - h_g} = \frac{269.85 - \overset{h_f\ @\ 5^\circ\text{C}}{206.51}}{160.01} = 0.3959$$
 
-# ======================================================================
-# C. Cycle performance at Qdot_e = 6.50 kW
-# ======================================================================
-print("\nC. CYCLE PERFORMANCE (Qdot_e = 6.50 kW)")
+**4.**
 
-# C.1  Refrigeration effect
-#   q_e = h_1 - h_4 = 366.52 - 269.85 = 96.67\ \text{kJ/kg}
-q_e = h1 - h4
+$$s_{2s} = s_1 = 1.5987\ \text{kJ/(kg} \cdot \text{K)} \qquad \text{(} < s_g \text{ so not superheated)}$$
 
-# C.2  Mass flow rate
-#   \dot{m} = \frac{\dot{Q}_e}{q_e} = \frac{6.50}{96.67} = 0.06724\ \text{kg/s}
-m_dot = Qdot_e / q_e
+$$P_{2s} = 13.023\ \text{bar}$$
 
-# C.3  Compressor power
-#   \dot{W}_c = \dot{m}(h_2 - h_1) = 0.06724(395.94 - 366.52) = 1.978\ \text{kW}
-W_c = m_dot * (h2 - h1)
+$$x_{2s} = \frac{s_{2s} - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092 - 1.2312} = 0.9722$$
 
-# C.4  Coefficient of performance (unrounded W_c = 1.9784 kW)
-#   COP_R = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.50}{1.9784} = 3.285
-COP_R = Qdot_e / W_c
+$$h_{2s} = h_f + x_{2s}\, h_{fg} = 269.85 + 0.9722\,(122.13) = \boxed{388.59\ \text{kJ/kg}}$$
 
-# C.5  Heat rejection
-#   \dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.50 + 1.9784 = 8.478\ \text{kW}
-Qdot_c = Qdot_e + W_c
+**5.**
 
-# C.6  Volume flow rate at the compressor inlet
-#   \dot{V}_1 = \dot{m} v_1 = 0.06724 \times 0.048235 = 0.003243\ \text{m}^3/\text{s}
-#   \dot{V}_1 = 0.003243 \times 3600 = 11.676\ \text{m}^3/\text{hr}
-Vdot_1 = m_dot * v1
-Vdot_1_hr = Vdot_1 * 3600
+$$\eta_c = \frac{h_{2s} - h_1}{h_2 - h_1} = 0.75 \;\rightarrow\; h_2 = h_1 + \frac{h_{2s} - h_1}{0.75} = 366.52 + \frac{388.5876 - 366.52}{0.75} = \boxed{395.94\ \frac{\text{kJ}}{\text{kg}}}$$
 
-print(f"q_e    = {q_e:.2f} kJ/kg")
-print(f"m_dot  = {m_dot:.5f} kg/s")
-print(f"W_c    = {W_c:.3f} kW")
-print(f"COP_R  = {COP_R:.3f}")
-print(f"Q_c    = {Qdot_c:.3f} kW")
-print(f"V1_dot = {Vdot_1:.6f} m^3/s = {Vdot_1_hr:.3f} m^3/h")
+## C.
 
-# ======================================================================
-# D. Comparison with R-134a (percent change relative to R-134a)
-# ======================================================================
-print("\nD. COMPARISON WITH R-134a")
+$$\dot{Q}_e = 6.50\ \text{kW}$$
 
-# D.1  Mass flow rate
-#   \frac{\dot{m}_{yf} - \dot{m}_{134a}}{\dot{m}_{134a}} = \frac{0.06724 - 0.05031}{0.05031} = 0.3365 \rightarrow 33.65\%\ \text{increase}
-d_m = pct_change(m_dot, R134a["m_dot"])
+**1.**
 
-# D.2  Volume flow rate at the compressor inlet
-#   \frac{11.676 - 10.19}{10.19} = 0.1458 \rightarrow 14.58\%\ \text{increase}
-d_V = pct_change(Vdot_1_hr, R134a["V_dot"])
+$$q_e = h_1 - h_4 = 366.52 - 269.85 = \boxed{96.67\ \text{kJ/kg}}$$
 
-# D.3  Compressor displacement
-#   \dot{V}_1 = \eta_v V_d N   (same \eta_v and N for both refrigerants)
-#   \frac{V_{d,yf}}{V_{d,134a}} = \frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}} = \frac{11.676}{10.19} = 1.146
-#   The compressor needs to be 14.6% larger.
-Vd_ratio = Vdot_1_hr / R134a["V_dot"]
+**2.**
 
-# D.4  Compressor power
-#   \frac{1.9784 - 1.79}{1.79} = 0.1052 \rightarrow 10.52\%\ \text{increase}
-d_W = pct_change(W_c, R134a["W_c"])
+$$\dot{m} = \frac{\dot{Q}_e}{q_e} = \frac{6.50\ \text{kW}}{96.67\ \text{kJ/kg}} = \boxed{0.06724\ \text{kg/sec}}$$
 
-# D.5  Cooling COP
-#   \frac{3.2855 - 3.63}{3.63} = -0.0949 \rightarrow 9.49\%\ \text{decrease}
-d_COP = pct_change(COP_R, R134a["COP"])
+**3.**
 
-# D.6  Heat rejection
-#   \frac{8.4784 - 8.29}{8.29} = 0.0227 \rightarrow 2.27\%\ \text{increase}
-d_Qc = pct_change(Qdot_c, R134a["Q_c"])
+$$\dot{W}_c = \dot{m}\,(h_2 - h_1) = 0.06724\,(395.94 - 366.52) = \boxed{1.978\ \text{kW}}$$
 
-# D.7  Pressures
-#   Evaporator:  \frac{3.73075 - 3.626}{3.626} = 0.0289 \rightarrow 2.89\%\ \text{increase}
-#   Condenser:   \frac{13.023 - 13.189}{13.189} = -0.0126 \rightarrow 1.26\%\ \text{decrease}
-#   Ratio:       \frac{3.4907 - 3.64}{3.64} = -0.0410 \rightarrow 4.10\%\ \text{decrease}
-d_Pe = pct_change(P1, R134a["P_evap"])
-d_Pc = pct_change(P2, R134a["P_cond"])
-d_rp = pct_change(r_p, R134a["r_p"])
-d_qe = pct_change(q_e, R134a["q_e"])
+**4.**
 
-print(f"1. Mass flow rate:        {d_m:+.2f}%")
-print(f"2. Volume flow rate:      {d_V:+.2f}%")
-print(f"3. Displacement ratio:    {Vd_ratio:.3f}  ({(Vd_ratio - 1) * 100:+.1f}%)")
-print(f"4. Compressor power:      {d_W:+.2f}%")
-print(f"5. Cooling COP:           {d_COP:+.2f}%")
-print(f"6. Heat rejection:        {d_Qc:+.2f}%")
-print(f"7. Evaporator pressure:   {d_Pe:+.2f}%")
-print(f"   Condenser pressure:    {d_Pc:+.2f}%")
-print(f"   Pressure ratio:        {d_rp:+.2f}%")
+$$COP_R = \frac{\dot{Q}_e}{\dot{W}_c} = \frac{6.50}{1.978} = \boxed{3.285}$$
 
-# D.8  Conclusion
-#   Different refrigerants have different properties and will require different
-#   systems to get the same result. R-1234yf has a lower refrigeration effect per
-#   kg than R-134a, so it needs a 33.65% increase in refrigerant mass flow rate.
-#   That gives it a higher volume flow rate at the compressor inlet, so the
-#   compressor displacement has to increase by 14.6%. Since the COP of R-1234yf
-#   is lower than R-134a, it also needs more input power than a comparable
-#   R-134a system with the same Qdot_e.
+**5.**
 
-# ======================================================================
-# Summary table
-# ======================================================================
-rows = [
-    # name, R-134a, R-1234yf, change, value format, change format
-    ("Evaporator pressure (bar)", R134a["P_evap"], P1, d_Pe, ".3f", "+.2f"),
-    ("Condenser pressure (bar)", R134a["P_cond"], P2, d_Pc, ".3f", "+.2f"),
-    ("Pressure ratio", R134a["r_p"], r_p, d_rp, ".3f", "+.2f"),
-    ("Refrigeration effect (kJ/kg)", R134a["q_e"], q_e, d_qe, ".2f", "+.2f"),
-    ("Mass flow (kg/s)", R134a["m_dot"], m_dot, d_m, ".5f", "+.2f"),
-    ("Compressor power (kW)", R134a["W_c"], W_c, d_W, ".3f", "+.2f"),
-    ("Cooling COP", R134a["COP"], COP_R, d_COP, ".3f", "+.2f"),
-    ("Heat rejection (kW)", R134a["Q_c"], Qdot_c, d_Qc, ".3f", "+.2f"),
-    ("Volume flow (m^3/h)", R134a["V_dot"], Vdot_1_hr, d_V, ".3f", "+.2f"),
-    ("Compressor displacement (relative)", 1.0, Vd_ratio, (Vd_ratio - 1) * 100, ".3f", "+.1f"),
-]
+$$\dot{Q}_c = \dot{Q}_e + \dot{W}_c = 6.50 + 1.978 = \boxed{8.478\ \text{kW}}$$
 
-print("\nSUMMARY")
-print(f"{'Quantity':<36}{'R-134a':>10}{'R-1234yf':>12}{'Change':>10}")
-print("-" * 68)
-for name, base, new, chg, f, cf in rows:
-    print(f"{name:<36}{base:>10{f}}{new:>12{f}}{format(chg, cf) + '%':>10}")
+**6.**
+
+$$v_1 = 0.048235\ \text{m}^3/\text{kg}$$
+
+$$\dot{V}_1 = \dot{m} \cdot v_1 = 0.06724 \cdot 0.048235 = \boxed{0.003243\ \text{m}^3/\text{sec}}$$
+
+$$0.003243\ \frac{\text{m}^3}{\text{sec}} \cdot \frac{3600\ \text{sec}}{\text{hr}} = \boxed{11.676\ \text{m}^3/\text{hr}}$$
+
+## D.
+
+**1.**
+
+$$\text{R-1234yf: } 0.06724\ \text{kg/sec}$$
+
+$$\text{R-134a: } 0.05031\ \text{kg/sec}$$
+
+$$\frac{0.06724 - 0.05031}{0.05031} = 0.3365 \qquad \boxed{33.65\%\ \text{increase}}$$
+
+**2.**
+
+$$\text{R-1234yf: } 11.676\ \text{m}^3/\text{hr}$$
+
+$$\text{R-134a: } 10.19\ \text{m}^3/\text{hr}$$
+
+$$\frac{11.676 - 10.19}{10.19} = 0.1459 \qquad \boxed{14.59\%\ \text{increase}}$$
+
+**3.**
+
+$$\dot{V}_1 = \overset{\text{Same}}{\eta_v}\, V_d\, \overset{\text{Same}}{N}$$
+
+$$\frac{V_{d,yf}}{V_{d,134a}} = \frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}} = \frac{11.676}{10.19} = \boxed{1.146}$$
+
+Compressor needs to be 14.6% larger
+
+12/5/26
+
+**4.**
+
+$$\text{R-1234yf: } 1.978\ \text{kW}$$
+
+$$\text{R-134a: } 1.79\ \text{kW}$$
+
+$$\frac{1.978 - 1.79}{1.79} = 0.1052 \qquad \boxed{10.52\%\ \text{increase}}$$
+
+**5.**
+
+$$\text{R-1234yf: } 3.285$$
+
+$$\text{R-134a: } 3.63$$
+
+$$\frac{3.285 - 3.63}{3.63} = -0.0950 \qquad \boxed{-9.50\%\text{, decrease}}$$
+
+**6.**
+
+$$\text{R-1234yf: } 8.478\ \text{kW}$$
+
+$$\text{R-134a: } 8.29\ \text{kW}$$
+
+$$\frac{8.478 - 8.29}{8.29} = \boxed{0.0227} \qquad \boxed{2.27\%\ \text{increase}}$$
+
+**7.**
+
+Evap Pressure
+
+$$\text{R-1234yf: } 3.731\ \text{bar}$$
+
+$$\text{R-134a: } 3.626\ \text{bar}$$
+
+$$\frac{3.731 - 3.626}{3.626} = 0.0289 \qquad \boxed{2.89\%\ \text{increase}}$$
+
+Condenser Pressure
+
+$$\text{R-1234yf: } 13.023\ \text{bar}$$
+
+$$\text{R-134a: } 13.189\ \text{bar}$$
+
+$$\frac{13.023 - 13.189}{13.189} = 0.0126 \qquad \boxed{1.26\%\ \text{decrease}}$$
+
+Pressure Ratio
+
+$$\text{R-1234yf: } 3.491$$
+
+$$\text{R-134a: } 3.64$$
+
+$$\frac{3.491 - 3.64}{3.64} = 0.0410 \qquad \boxed{4.10\%\ \text{decrease}}$$
+
+**8.**
+
+Different refrigerants have different properties, and will require different systems for equal end results. For example, R-1234yf has a lower refrigeration effect per kg compared to R-134a, and therefore requires a 33.65% increase in mass flow rate of refrigerant. Due to this it has a higher compressor inlet volumetric flow rate, which means the compressor displacement must increase by 14.6%. Finally, since the COP of R-1234yf is smaller than R-134a, it must have a higher input power than a comparable R-134a system with the same $$\dot{Q}_e$$.
+
+12/5/26
+
+| Quantity | R-134a | R-1234yf | Change |
+|---|---|---|---|
+| Evaporator Pressure (bar) | 3.626 | 3.731 | +2.89% |
+| Condenser Pressure (bar) | 13.189 | 13.023 | −1.26% |
+| Pressure Ratio | 3.64 | 3.491 | −4.10% |
+| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.18% |
+| Mass flow (kg/s) | 0.05031 | 0.06724 | +33.65% |
+| Compressor Power (kW) | 1.79 | 1.978 | +10.52% |
+| Cooling COP | 3.63 | 3.285 | −9.50% |
+| Heat Rejection (kW) | 8.29 | 8.478 | +2.27% |
+| Volume flow (m³/h) | 10.19 | 11.676 | +14.59% |
+| Compressor displacement (relative) | 1.000 | 1.146 | +14.6% |
