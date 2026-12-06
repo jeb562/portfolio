@@ -10,7 +10,7 @@ title: Thermo Portfolio Project
 **1.**
 
 $$
-T_e = 5\,^\circ\text{C}
+T_e = 5^\circ\text{C}
 $$
 
 $$
@@ -20,7 +20,7 @@ $$
 **2.**
 
 $$
-T_c = 50\,^\circ\text{C}
+T_c = 50^\circ\text{C}
 $$
 
 $$
@@ -38,7 +38,7 @@ $$
 $$
 
 $$
-\frac{\lvert 3.491 - 3.64 \rvert}{3.64} = \boxed{0.041} \qquad \text{4.10\% lower}
+\frac{\lvert 3.491 - 3.64 \rvert}{3.64} = \boxed{0.041} \qquad \text{4.10\\% lower}
 $$
 
 ## B.
@@ -96,13 +96,13 @@ x_{2s} = \frac{s_{2s} - s_f}{s_g - s_f} = \frac{1.5987 - 1.2312}{1.6092 - 1.2312
 $$
 
 $$
-h_{2s} = h_f + x_{2s}\, h_{fg} = 269.85 + 0.9722\,(122.13) = \boxed{388.59\ \text{kJ/kg}}
+h_{2s} = h_f + x_{2s} h_{fg} = 269.85 + 0.9722(122.13) = \boxed{388.59\ \text{kJ/kg}}
 $$
 
 **5.**
 
 $$
-\eta_c = \frac{h_{2s} - h_1}{h_2 - h_1} = 0.75 \;\rightarrow\; h_2 = h_1 + \frac{h_{2s} - h_1}{0.75} = 366.52 + \frac{388.5876 - 366.52}{0.75} = \boxed{395.94\ \frac{\text{kJ}}{\text{kg}}}
+\eta_c = \frac{h_{2s} - h_1}{h_2 - h_1} = 0.75 \rightarrow h_2 = h_1 + \frac{h_{2s} - h_1}{0.75} = 366.52 + \frac{388.5876 - 366.52}{0.75} = \boxed{395.94\ \frac{\text{kJ}}{\text{kg}}}
 $$
 
 ## C.
@@ -126,7 +126,7 @@ $$
 **3.**
 
 $$
-\dot{W}_c = \dot{m}\,(h_2 - h_1) = 0.06724\,(395.94 - 366.52) = \boxed{1.978\ \text{kW}}
+\dot{W}_c = \dot{m}(h_2 - h_1) = 0.06724(395.94 - 366.52) = \boxed{1.978\ \text{kW}}
 $$
 
 **4.**
@@ -168,7 +168,7 @@ $$
 $$
 
 $$
-\frac{0.06724 - 0.05031}{0.05031} = 0.3365 \qquad \boxed{33.65\%\ \text{increase}}
+\frac{0.06724 - 0.05031}{0.05031} = 0.3365 \qquad \boxed{33.65\\%\ \text{increase}}
 $$
 
 **2.**
@@ -182,13 +182,13 @@ $$
 $$
 
 $$
-\frac{11.676 - 10.19}{10.19} = 0.1459 \qquad \boxed{14.59\%\ \text{increase}}
+\frac{11.676 - 10.19}{10.19} = 0.1459 \qquad \boxed{14.59\\%\ \text{increase}}
 $$
 
 **3.**
 
 $$
-\dot{V}_1 = \overset{\text{Same}}{\eta_v}\, V_d\, \overset{\text{Same}}{N}
+\dot{V}_1 = \overset{\text{Same}}{\eta_v} V_d \overset{\text{Same}}{N}
 $$
 
 $$
@@ -210,7 +210,7 @@ $$
 $$
 
 $$
-\frac{1.978 - 1.79}{1.79} = 0.1052 \qquad \boxed{10.52\%\ \text{increase}}
+\frac{1.978 - 1.79}{1.79} = 0.1052 \qquad \boxed{10.52\\%\ \text{increase}}
 $$
 
 **5.**
@@ -224,7 +224,7 @@ $$
 $$
 
 $$
-\frac{3.285 - 3.63}{3.63} = -0.0950 \qquad \boxed{-9.50\%\text{, decrease}}
+\frac{3.285 - 3.63}{3.63} = -0.0950 \qquad \boxed{-9.50\\%\text{, decrease}}
 $$
 
 **6.**
@@ -238,7 +238,7 @@ $$
 $$
 
 $$
-\frac{8.478 - 8.29}{8.29} = \boxed{0.0227} \qquad \boxed{2.27\%\ \text{increase}}
+\frac{8.478 - 8.29}{8.29} = \boxed{0.0227} \qquad \boxed{2.27\\%\ \text{increase}}
 $$
 
 **7.**
@@ -254,7 +254,7 @@ $$
 $$
 
 $$
-\frac{3.731 - 3.626}{3.626} = 0.0289 \qquad \boxed{2.89\%\ \text{increase}}
+\frac{3.731 - 3.626}{3.626} = 0.0289 \qquad \boxed{2.89\\%\ \text{increase}}
 $$
 
 Condenser Pressure
@@ -268,7 +268,7 @@ $$
 $$
 
 $$
-\frac{13.023 - 13.189}{13.189} = 0.0126 \qquad \boxed{1.26\%\ \text{decrease}}
+\frac{13.023 - 13.189}{13.189} = 0.0126 \qquad \boxed{1.26\\%\ \text{decrease}}
 $$
 
 Pressure Ratio
@@ -282,7 +282,7 @@ $$
 $$
 
 $$
-\frac{3.491 - 3.64}{3.64} = 0.0410 \qquad \boxed{4.10\%\ \text{decrease}}
+\frac{3.491 - 3.64}{3.64} = 0.0410 \qquad \boxed{4.10\\%\ \text{decrease}}
 $$
 
 **8.**
