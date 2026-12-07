@@ -1,6 +1,12 @@
 ---
 layout: project
 title: Thermo Portfolio Project
+description: R-134a to R-1234yf refrigeration system analysis
+technologies:
+  - Thermodynamics
+featured: true
+image: /assets/images/thermo-project.png
+imagealt: Refrigeration system project diagram
 ---
 
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
