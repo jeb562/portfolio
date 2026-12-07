@@ -3,7 +3,11 @@ layout: project
 title: Thermo Portfolio Project
 ---
 
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 12/4/26
+
+In this project we analyzed a theoretical R-134a refrigeration system that has 6.5KW of cooling power and calculated the necessary changes in order to convert it to R-1234yf, a less environmentally damaging refridgerant.
 
 ## A.
 
