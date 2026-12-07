@@ -172,7 +172,7 @@ $$
 $$
 
 $$
-\frac{0.06724 - 0.05031}{0.05031} = 0.3365 \qquad \boxed{33.65\\%\ \text{increase}}
+\frac{0.06724 - 0.05031}{0.05031} = 0.3365 \qquad \boxed{33.65\%\ \text{increase}}
 $$
 
 **2. Change in Compressor Inlet Volumetric Flow Rate**
@@ -186,7 +186,7 @@ $$
 $$
 
 $$
-\frac{11.676 - 10.19}{10.19} = 0.1459 \qquad \boxed{14.59\\%\ \text{increase}}
+\frac{11.676 - 10.19}{10.19} = 0.1459 \qquad \boxed{14.59\%\ \text{increase}}
 $$
 
 **3. Change in Compressor Displacement**
@@ -214,7 +214,7 @@ $$
 $$
 
 $$
-\frac{1.978 - 1.79}{1.79} = 0.1052 \qquad \boxed{10.52\\%\ \text{increase}}
+\frac{1.978 - 1.79}{1.79} = 0.1052 \qquad \boxed{10.52\%\ \text{increase}}
 $$
 
 **5. Change in COP**
@@ -228,7 +228,7 @@ $$
 $$
 
 $$
-\frac{3.285 - 3.63}{3.63} = -0.0950 \qquad \boxed{-9.50\\%\text{, decrease}}
+\frac{3.285 - 3.63}{3.63} = -0.0950 \qquad \boxed{-9.50\%\text{, decrease}}
 $$
 
 **6. Change in Condenser Heat Rejection Rate**
@@ -242,7 +242,7 @@ $$
 $$
 
 $$
-\frac{8.478 - 8.29}{8.29} = \boxed{0.0227} \qquad \boxed{2.27\\%\ \text{increase}}
+\frac{8.478 - 8.29}{8.29} = \boxed{0.0227} \qquad \boxed{2.27\%\ \text{increase}}
 $$
 
 **7. Change in Operating Pressures**
@@ -258,7 +258,7 @@ $$
 $$
 
 $$
-\frac{3.731 - 3.626}{3.626} = 0.0289 \qquad \boxed{2.89\\%\ \text{increase}}
+\frac{3.731 - 3.626}{3.626} = 0.0289 \qquad \boxed{2.89\%\ \text{increase}}
 $$
 
 Condenser Pressure
@@ -272,7 +272,7 @@ $$
 $$
 
 $$
-\frac{13.023 - 13.189}{13.189} = 0.0126 \qquad \boxed{1.26\\%\ \text{decrease}}
+\frac{13.023 - 13.189}{13.189} = 0.0126 \qquad \boxed{1.26\%\ \text{decrease}}
 $$
 
 Pressure Ratio
@@ -286,7 +286,7 @@ $$
 $$
 
 $$
-\frac{3.491 - 3.64}{3.64} = 0.0410 \qquad \boxed{4.10\\%\ \text{decrease}}
+\frac{3.491 - 3.64}{3.64} = 0.0410 \qquad \boxed{4.10\%\ \text{decrease}}
 $$
 
 **8. Why do we have to change these things when we change the refrigerant?**
