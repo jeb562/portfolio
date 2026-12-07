@@ -287,7 +287,7 @@ $$
 
 **8. Why do we have to change these things when we change the refrigerant?**
 
-Different refrigerants have different properties, and will require different systems for equal end results. For example, R-1234yf has a lower refrigeration effect per kg compared to R-134a, and therefore requires a 33.65% increase in mass flow rate of refrigerant to match cooling power. Due to this change it has a higher compressor inlet volumetric flow rate, which means the compressor displacement must increase by 14.6% to not change the speed nor volumetric efficiency of the compressor. Finally, since the COP of R-1234yf is smaller than R-134a, it must have a higher input power than a comparable R-134a system with the same Q&#775;<sub>e</sub>.
+Different refrigerants have different properties, and will require different systems for equal end results. For example, R-1234yf has a lower refrigeration effect per kg compared to R-134a, and therefore requires a 33.65% increase in mass flow rate of refrigerant to match cooling power. Due to this change it has a higher compressor inlet volumetric flow rate, which means the compressor displacement must increase by 14.6% to not change the speed nor volumetric efficiency of the compressor. Finally, since the COP of R-1234yf is smaller than R-134a, it must have a higher input power(10.52% higher) than a comparable R-134a system with the same Q&#775;<sub>e</sub>.
 
 
 
