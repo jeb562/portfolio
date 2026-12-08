@@ -328,3 +328,17 @@ Different refrigerants have different properties, and will require different sys
 | 2 | 13.023 | — | Superheated vapor | 395.94 | — | — |
 | 3 | 13.023 | 50 | Saturated liquid | 269.85 | 1.2312 | 0.000 |
 | 4 | 3.73075 | — | Two-phase mixture | 269.85 | — | 0.3959 |
+
+
+
+<iframe
+  src="{{ '/assets/12426.pdf' | relative_url }}"
+  width="100%"
+  height="800"
+  style="border: 1px solid #ddd;"
+  title="Thermo Portfolio Project PDF">
+</iframe>
+
+<a href="{{ '/assets/12426.pdf' | relative_url }}" target="_blank" rel="noopener">
+  Download the full project PDF
+</a>
