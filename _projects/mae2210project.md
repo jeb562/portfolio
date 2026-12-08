@@ -88,7 +88,7 @@ h_4 = h_3 = 269.85\ \text{kJ/kg}
 $$
 
 $$
-x_4 = \frac{h_4 - h_f}{h_f - h_g} = \frac{269.85 - \overset{h_f\ @\ 5^\circ\text{C}}{206.51}}{160.01} = 0.3959
+x_4 = \frac{h_4 - h_f}{h_g - h_f} = \frac{269.85 - \overset{h_f\ @\ 5^\circ\text{C}}{206.51}}{160.01} = 0.3959
 $$
 
 **4. State 2s: Compressor Discharge Enthalpy h2**
