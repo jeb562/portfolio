@@ -321,6 +321,7 @@ Different refrigerants have different properties, and will require different sys
 
 
 **R-1234yf State Table**
+
 | State | Pressure (bar) | Temperature (°C) | Phase | Enthalpy (kJ/kg) | Entropy (kJ/kg·K) | Quality |
 |---|---:|---:|---|---:|---:|---:|
 | 1 | 3.73075 | 5 | Saturated vapor | 366.52 | 1.5987 | 1.000 |
