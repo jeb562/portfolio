@@ -1,3 +1,11 @@
+---
+layout: project
+title: Truss Bridge Design
+description: Design and analysis of a lightweight pedestrian bridge truss.
+image: /assets/images/fig09_final_drawing.jpg
+imagealt: Dimensioned drawing of the final modified Warren truss
+---
+
 <script>
 window.MathJax = {
   tex: {
