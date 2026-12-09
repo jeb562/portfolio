@@ -34,9 +34,9 @@ In this project, I designed a truss for a lightweight pedestrian bridge spanning
 
 ## DESIGN REQUIREMENTS
 
-![Summary of design reqs.](/assets/images/fig01_requirements_sketch.jpg)
+![Summary of design reqs.](/portfolio/assets/images/fig01_requirements_sketch.jpg)
 
-![Table of design requirements from assignment](/assets/images/fig02_requirements_table.png)
+![Table of design requirements from assignment](/portfolio/assets/images/fig02_requirements_table.png)
 
 In addition to these, the design needed to be rigid, constructed from straight members connected by idealized joints, and include the weight of the truss in the final design verification.
 
@@ -58,9 +58,9 @@ $$F_{AE}=\frac{7.5\ \text{kN}}{\sin(56.3^\circ)}=9.01\ \text{kN}\ \text{(compres
 
 This is then repeated for each joint.
 
-![Modified Warren Truss](/assets/images/fig03_modified_warren_method_of_joints.jpg)
+![Modified Warren Truss](/portfolio/assets/images/fig03_modified_warren_method_of_joints.jpg)
 
-![Howe Truss](/assets/images/fig04_howe_method_of_joints.jpg)
+![Howe Truss](/portfolio/assets/images/fig04_howe_method_of_joints.jpg)
 
 To compare trusses, I averaged magnitudes of the member forces. 
 
@@ -86,9 +86,9 @@ For the remainder of the truss calculations, I used a truss calculation software
 
 After deciding on a Warren type truss, I compared it against two other designs, one being shorter to reduce diagonal bar length, and the other being a true Warren truss, with equilateral triangles.
 
-![Modified Warren Truss v2](/assets/images/fig05_warren_v2_sketch.jpg)
+![Modified Warren Truss v2](/portfolio/assets/images/fig05_warren_v2_sketch.jpg)
 
-![Truss simulator Warren v2](/assets/images/fig06_warren_v2_forces.png)
+![Truss simulator Warren v2](/portfolio/assets/images/fig06_warren_v2_forces.png)
 
 
 $$\bar{F}_{V2}=\frac{\sum |F_i|}{n}=\frac{4(10.61)+2(0)+2(15)+2(7.5)+15}{11}$$
@@ -97,9 +97,9 @@ $$\bar{F}_{V2}=\frac{102.44}{11}=9.31\ \text{kN}$$
 
 This modified Warren truss is the same as the first, except it is 2m tall as opposed to 3m. It uses 5 less meters of material with an average stress of 9.31kN.
 
-![Warren truss v3](/assets/images/fig07_warren_v3_sketch.jpg)
+![Warren truss v3](/portfolio/assets/images/fig07_warren_v3_sketch.jpg)
 
-![Truss simulator output for Warren V3](/assets/images/fig08_warren_v3_forces.png)
+![Truss simulator output for Warren V3](/portfolio/assets/images/fig08_warren_v3_forces.png)
 
 
 $$\bar{F}_{V3}=\frac{\sum |F_i|}{n}=\frac{8(8.67)+2(8.69)+17.37+2(4.34)+2(13.03)}{15}$$
@@ -112,7 +112,7 @@ After these calculations, the original design was most optimal, as it has the lo
 
 This is the final drawing:
 
-![Final drawing](/assets/images/fig09_final_drawing.jpg)
+![Final drawing](/portfolio/assets/images/fig09_final_drawing.jpg)
 
 
 ## WARREN TRUSS DECIDING MATERIALS + TOTAL WEIGHT
@@ -171,22 +171,22 @@ $$FOS_{yield}=\frac{\sigma_y}{\sigma}=\frac{95}{41.8}=2.27$$
 
 The same process is repeated for each bar.
 
-![Handwritten sizing calculations](/assets/images/fig10_member_sizing_part1.jpg)
+![Handwritten sizing calculations](/portfolio/assets/images/fig10_member_sizing_part1.jpg)
 
 
-![Handwritten sizing calculations](/assets/images/fig11_member_sizing_part2.jpg)
+![Handwritten sizing calculations](/portfolio/assets/images/fig11_member_sizing_part2.jpg)
 
 The total weight with all members above an FOS of 2 is 38.6kg, or 378N. Adding that to the force condition totals 15378N. Adjusting the force parameters in the simulation gives us the results below.
 
 
-![Truss simulator output adjusted weights](/assets/images/fig12_forces_with_self_weight.png)
+![Truss simulator output adjusted weights](/portfolio/assets/images/fig12_forces_with_self_weight.png)
 
 
 ## RECHECKING WITH WEIGHT + UNIT LOAD ANALYSIS
 
 With the added weight, I rechecked calculations to ensure the FOS never fell below 2. This was significantly easier than the first time, as I had already calculated the areas and moments of inertia.
 
-![Handwritten recheck](/assets/images/fig13_recheck_and_unit_load.jpg)
+![Handwritten recheck](/portfolio/assets/images/fig13_recheck_and_unit_load.jpg)
 
 In addition to rechecking the FOS, I checked total deflection via the Unit Load Method, which finds out how far a single joint moves. To do this, it first requires solving the truss for real loads(done already). I then simulate the truss with a unit load, pointing in the direction of deflection, solving for the new force $n$ in each bar. Each bar changes by $NL/AE$, and $n$ tells how much that bar will affect the joint. Summing all up gives the deflection:
 
@@ -196,7 +196,7 @@ $L$ is the bar length, $A$ the area and $E$ the modulus.
 
 The unit load was placed at node 3 which differs from where the forces are placed. This is okay as the unit load does not need to be where the real loads are. It only marks which joint and direction being measured, and the center of a symmetric truss is where the truss sags the most.
 
-![Truss simulator output for the unit load](/assets/images/fig14_unit_load_forces.png)
+![Truss simulator output for the unit load](/portfolio/assets/images/fig14_unit_load_forces.png)
 
 The deflection was 8.23mm, less than 25.
 
