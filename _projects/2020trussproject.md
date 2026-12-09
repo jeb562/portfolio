@@ -26,9 +26,9 @@ In this project, I designed a truss for a lightweight pedestrian bridge spanning
 
 ## DESIGN REQUIREMENTS
 
-![Handwritten summary of the design requirements with a sketch of the 12 m span and 2 to 3 m truss height](images/assets/fig01_requirements_sketch.jpg)
+![Handwritten summary of the design requirements with a sketch of the 12 m span and 2 to 3 m truss height](assets/images/fig01_requirements_sketch.jpg)
 
-![Table of design requirements from the assignment: 12 m span, 2.0 to 3.0 m height, 2.0 m width, 30 kN load, factor of safety 2.0, 25 mm maximum deflection, pin and roller supports](images/assets/fig02_requirements_table.png)
+![Table of design requirements from the assignment: 12 m span, 2.0 to 3.0 m height, 2.0 m width, 30 kN load, factor of safety 2.0, 25 mm maximum deflection, pin and roller supports](assets/images/fig02_requirements_table.png)
 
 In addition to these, the design needed to be rigid, constructed from straight members connected by idealized joints, and include the weight of the truss in the final design verification.
 
@@ -50,9 +50,9 @@ $$F_{AE}=\frac{7.5\ \text{kN}}{\sin(56.3^\circ)}=9.01\ \text{kN}\ \text{(compres
 
 This is then repeated for each joint.
 
-![Handwritten method of joints for the modified Warren truss: free-body diagrams at each joint and member forces, with a largest force of 10 kN and a total bar length of 41.6 m](images/assets/fig03_modified_warren_method_of_joints.jpg)
+![Handwritten method of joints for the modified Warren truss: free-body diagrams at each joint and member forces, with a largest force of 10 kN and a total bar length of 41.6 m](assets/images/fig03_modified_warren_method_of_joints.jpg)
 
-![Handwritten method of joints for the Howe truss: free-body diagrams at each joint and member forces, with a largest force of 15 kN and a total bar length of 43.97 m](images/assets/fig04_howe_method_of_joints.jpg)
+![Handwritten method of joints for the Howe truss: free-body diagrams at each joint and member forces, with a largest force of 15 kN and a total bar length of 43.97 m](assets/images/fig04_howe_method_of_joints.jpg)
 
 To compare trusses, I averaged magnitudes of the member forces. 
 
@@ -78,9 +78,9 @@ For the remainder of the truss calculations, I used a truss calculation software
 
 After deciding on a Warren type truss, I compared it against two other designs, one being shorter to reduce diagonal bar length, and the other being a true Warren truss, with equilateral triangles.
 
-![Sketch of the modified Warren truss V2, 2 m tall with 45 degree diagonals and a total length of 36.97 m](images/assets/fig05_warren_v2_sketch.jpg)
+![Sketch of the modified Warren truss V2, 2 m tall with 45 degree diagonals and a total length of 36.97 m](assets/images/fig05_warren_v2_sketch.jpg)
 
-![Truss simulator output for Warren V2 with a 7.5 kN load at each center joint: diagonals 10.61 kN, top bars 15 kN, bottom bars 7.5 and 15 kN](images/assets/fig06_warren_v2_forces.png)
+![Truss simulator output for Warren V2 with a 7.5 kN load at each center joint: diagonals 10.61 kN, top bars 15 kN, bottom bars 7.5 and 15 kN](assets/images/fig06_warren_v2_forces.png)
 
 
 $$\bar{F}_{V2}=\frac{\sum |F_i|}{n}=\frac{4(10.61)+2(0)+2(15)+2(7.5)+15}{11}$$
@@ -89,9 +89,9 @@ $$\bar{F}_{V2}=\frac{102.44}{11}=9.31\ \text{kN}$$
 
 This modified Warren truss is the same as the first, except it is 2m tall as opposed to 3m. It uses 5 less meters of material with an average stress of 9.31kN.
 
-![Sketch of the true Warren truss V3 with equilateral triangles, 3 m members, 60 degree angles and a total length of 45 m](images/assets/fig07_warren_v3_sketch.jpg)
+![Sketch of the true Warren truss V3 with equilateral triangles, 3 m members, 60 degree angles and a total length of 45 m](assets/images/fig07_warren_v3_sketch.jpg)
 
-![Truss simulator output for Warren V3 with a 15 kN load at the bottom center joint: top bars up to 17.37 kN, bottom bars up to 13.03 kN, diagonals 8.67 kN](images/assets/fig08_warren_v3_forces.png)
+![Truss simulator output for Warren V3 with a 15 kN load at the bottom center joint: top bars up to 17.37 kN, bottom bars up to 13.03 kN, diagonals 8.67 kN](assets/images/fig08_warren_v3_forces.png)
 
 
 $$\bar{F}_{V3}=\frac{\sum |F_i|}{n}=\frac{8(8.67)+2(8.69)+17.37+2(4.34)+2(13.03)}{15}$$
@@ -104,7 +104,7 @@ After these calculations, the original design was most optimal, as it has the lo
 
 This is the final drawing:
 
-![Dimensioned drawing of the final modified Warren truss: side view, 12 m span, 3 m height, joints every 2 m, and a top view with a 2 m width](images/assets/fig09_final_drawing.jpg)
+![Dimensioned drawing of the final modified Warren truss: side view, 12 m span, 3 m height, joints every 2 m, and a top view with a 2 m width](assets/images/fig09_final_drawing.jpg)
 
 
 ## WARREN TRUSS DECIDING MATERIALS + TOTAL WEIGHT
@@ -163,22 +163,22 @@ $$FOS_{yield}=\frac{\sigma_y}{\sigma}=\frac{95}{41.8}=2.27$$
 
 The same process is repeated for each bar.
 
-![Handwritten sizing calculations, part 1: aluminum properties, bar A (80 × 2 mm tube) and bar D (90 × 2 mm tube) in compression](images/assets/fig10_member_sizing_part1.jpg)
+![Handwritten sizing calculations, part 1: aluminum properties, bar A (80 × 2 mm tube) and bar D (90 × 2 mm tube) in compression](assets/images/fig10_member_sizing_part1.jpg)
 
 
-![Handwritten sizing calculations, part 2: bars B, C, E and F (40 × 2 mm tubes) in tension, total weight of 38.6 kg and total force per truss of 15378 N](images/assets/fig11_member_sizing_part2.jpg)
+![Handwritten sizing calculations, part 2: bars B, C, E and F (40 × 2 mm tubes) in tension, total weight of 38.6 kg and total force per truss of 15378 N](assets/images/fig11_member_sizing_part2.jpg)
 
 The total weight with all members above an FOS of 2 is 38.6kg, or 378N. Adding that to the force condition totals 15378N. Adjusting the force parameters in the simulation gives us the results below.
 
 
-![Truss simulator output with the self-weight added: 7.69 kN at each center joint, top bars 10.25 kN, diagonals 9.24 kN, bottom bars 5.13 and 10.25 kN](images/assets/fig12_forces_with_self_weight.png)
+![Truss simulator output with the self-weight added: 7.69 kN at each center joint, top bars 10.25 kN, diagonals 9.24 kN, bottom bars 5.13 and 10.25 kN](assets/images/fig12_forces_with_self_weight.png)
 
 
 ## RECHECKING WITH WEIGHT + UNIT LOAD ANALYSIS
 
 With the added weight, I rechecked calculations to ensure the FOS never fell below 2. This was significantly easier than the first time, as I had already calculated the areas and moments of inertia.
 
-![Handwritten recheck of every bar with the new forces, and the unit load deflection sum giving 8.23 mm](images/assets/fig13_recheck_and_unit_load.jpg)
+![Handwritten recheck of every bar with the new forces, and the unit load deflection sum giving 8.23 mm](assets/images/fig13_recheck_and_unit_load.jpg)
 
 In addition to rechecking the FOS, I checked total deflection via the Unit Load Method, which finds out how far a single joint moves. To do this, it first requires solving the truss for real loads(done already). I then simulate the truss with a unit load, pointing in the direction of deflection, solving for the new force $n$ in each bar. Each bar changes by $NL/AE$, and $n$ tells how much that bar will affect the joint. Summing all up gives the deflection:
 
@@ -188,7 +188,7 @@ $L$ is the bar length, $A$ the area and $E$ the modulus.
 
 The unit load was placed at node 3 which differs from where the forces are placed. This is okay as the unit load does not need to be where the real loads are. It only marks which joint and direction being measured, and the center of a symmetric truss is where the truss sags the most.
 
-![Truss simulator output for the unit load of 1 at the top center joint: top bars 0.67, diagonals 0.6, end bottom bars 0.33, middle bottom bar 1](images/assets/fig14_unit_load_forces.png)
+![Truss simulator output for the unit load of 1 at the top center joint: top bars 0.67, diagonals 0.6, end bottom bars 0.33, middle bottom bar 1](assets/images/fig14_unit_load_forces.png)
 
 The deflection was 8.23mm, less than 25.
 
